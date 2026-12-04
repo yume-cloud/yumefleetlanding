@@ -2321,14 +2321,25 @@ def post_vis(inner, cap, R):
     return f'<figure class="postvis" data-reveal="scale"><div class="postvis__stage">{inner}</div>{figcap}</figure>'
 
 def md_to_html(md, R):
-    out, para, lst = [], [], None
+    out, para, lst, tbl = [], [], None, None
     def flush():
-        nonlocal para, lst
+        nonlocal para, lst, tbl
         if para: out.append('<p>' + md_inline(' '.join(para), R) + '</p>'); para = []
         if lst: out.append('<ul>' + ''.join(f'<li>{md_inline(x, R)}</li>' for x in lst) + '</ul>'); lst = None
+        if tbl:
+            head, *rows = tbl
+            out.append('<div class="doc__table"><table><thead><tr>' + ''.join(f'<th>{md_inline(c, R)}</th>' for c in head) + '</tr></thead><tbody>'
+                       + ''.join('<tr>' + ''.join(f'<td>{md_inline(c, R)}</td>' for c in r) + '</tr>' for r in rows) + '</tbody></table></div>')
+            tbl = None
     for line in md.split('\n'):
         ln = line.rstrip()
         if not ln: flush(); continue
+        if ln.startswith('|'):
+            if para or lst: flush()
+            cells = [c.strip() for c in ln.strip('|').split('|')]
+            if not all(set(c) <= set('-: ') for c in cells): tbl = (tbl or []) + [cells]
+            continue
+        if tbl: flush()
         if ln.startswith('## '): flush(); out.append(f'<h2>{md_inline(ln[3:], R)}</h2>'); continue
         if ln.startswith('### '): flush(); out.append(f'<h3>{md_inline(ln[4:], R)}</h3>'); continue
         if ln.startswith('::'):
