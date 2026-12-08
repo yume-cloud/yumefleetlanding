@@ -194,7 +194,7 @@ NAV_INTS = [
  ('/integrations/debtors/', 'Реестр должников', 'Проверка водителя до выдачи', 'Көлік берер алдында тексеру', 'assets/img/int/iin.svg'),
  ('/integrations/blacklist/', 'Чёрный список парков', 'Общая база проблемных водителей', 'Проблемалы жүргізушілердің базасы', 'assets/logo/tile-dark-yellow-mark.svg'),
  ('/integrations/wazzup/', 'WhatsApp через Wazzup', 'Переписка и заявки в системе', 'Жүйедегі хат алмасу мен өтінімдер', 'assets/img/int/wazzup.png'),
- ('/integrations/wialon/', 'GPS Wialon', 'Местоположение и пробег машин', 'Көліктің орны және жүрісі', 'assets/img/int/wialon.png'),
+ ('/integrations/wialon/', 'GPS', 'Wialon, ГЛОНАССSoft, Globars и другие сервисы', 'Wialon, ГЛОНАССSoft, Globars және басқа сервистер', 'assets/img/int/wialon.png'),
  ('/integrations/ai/', 'ИИ-ассистент', 'Ответы по арендам и деньгам парка', 'Жалдау мен парк ақшасы бойынша жауаптар', 'assets/img/int/ai.svg'),
 ]
 NAV_INT_KK = {'Штрафы ПДД': 'ЖҚЕ айыппұлдары', 'Реестр должников': 'Борышкерлер тізілімі', 'Чёрный список парков': 'Парктердің қара тізімі',
@@ -219,7 +219,7 @@ IMG_WH = {'img/gen/INT-egov.webp': (1500, 750), 'img/gen/INT-erap.webp': (1500, 
 FEATURE_IMG = {'/features/check/': ('screens/driver-card.webp', 'Проверка водителя до выдачи машины'), '/features/rentals/': ('cards/rent-debt.webp', 'Карточка аренды: стоимость, долг и просрочка'), '/features/buyout/': ('img/gen/F4.webp', 'Аренда под выкуп: машина, взнос и ключи'), '/features/shifts/': ('cards/rent.webp', 'Карточка аренды: машина, водитель и сроки'), '/features/drivers/': ('screens/driver-card.webp', 'Карточка водителя в Yume Fleet'), '/features/vehicles/': ('screens/vehicle-card.webp', 'Карточка машины в Yume Fleet'), '/features/finance/': ('cards/finance.webp', 'Карточка финансов парка: поступления, расходы, отчёты'), '/features/fines/': ('img/gen/F5.webp', 'Штраф ПДД: камера, протокол и срок скидки'), '/features/documents/': ('cards/waybills.webp', 'Карточка путевых листов: выпуск, пробег и история'), '/features/investors/': ('cards/sublease.webp', 'Карточка субаренды: передача авто, договоры и доходы'), '/features/analytics/': ('cards/analytics.webp', 'Карточка аналитики: выручка, утилизация и долг парка'), '/features/leads/': ('cards/drivers.webp', 'Карточка водителей: документы, допуски и график'), '/features/settings/': ('cards/settings.webp', 'Карточка настроек парка: параметры, правила и интеграции'), '/kaspi-pay/': ('img/gen/F3.webp', 'Водитель платит за аренду с телефона'), '/integrations/': ('cards/payment.webp', 'Карточка платежа: сумма, дата и закрытая аренда'), '/perehod/': ('img/gen/F6.webp', 'Переход с Yume Cloud на Yume Fleet'), '/integrations/egov/': ('img/gen/INT-egov.webp', 'Подписание договора через eGov mobile'), '/integrations/erap/': ('img/gen/INT-erap.webp', 'Штраф ПДД привязывается к водителю'), '/integrations/debtors/': ('img/gen/INT-debtors.webp', 'Проверка водителя по реестру должников'), '/integrations/blacklist/': ('img/gen/INT-blacklist.webp', 'Общий чёрный список парков'), '/integrations/wazzup/': ('img/gen/INT-wazzup.webp', 'Заявки из WhatsApp попадают в воронку'), '/integrations/wialon/': ('img/gen/INT-wialon.webp', 'Местоположение и пробег машины через GPS Wialon'), '/integrations/ai/': ('img/gen/INT-ai.webp', 'ИИ-ассистент отвечает по данным парка'), '/features/': ('img/gen/F1.webp', 'Таксопарк на платформе Yume Fleet')}
 INT_LOGO = {'Kaspi Pay': 'assets/img/int/kaspi.png', 'eGov mobile': 'assets/img/int/egov.png',
             'Штрафы ПДД': 'assets/img/int/erap.svg', 'Реестр должников': 'assets/img/int/iin.svg',
-            'GPS Wialon': 'assets/img/int/wialon.png', 'Wazzup': 'assets/img/int/wazzup.png', 'WhatsApp через Wazzup': 'assets/img/int/wazzup.png',
+            'GPS Wialon': 'assets/img/int/wialon.png', 'GPS': 'assets/img/int/wialon.png', 'Wazzup': 'assets/img/int/wazzup.png', 'WhatsApp через Wazzup': 'assets/img/int/wazzup.png',
             'Яндекс Про': 'assets/img/int/yandex.svg', 'Чёрный список парков': 'assets/logo/tile-dark-yellow-mark.svg', 'ИИ-ассистент': 'assets/img/int/ai.svg',
             'Приложение водителя': 'assets/img/int/app.svg',
             'ЖҚЕ айыппұлдары': 'assets/img/int/erap.svg', 'Борышкерлер тізілімі': 'assets/img/int/iin.svg',
@@ -1093,7 +1093,7 @@ def hub_scene():
       </li>
       <li class="hubplay__row" style="--i:5">
         <span class="hubplay__ico"><svg viewBox="0 0 24 24"><path d="M12 21s-6-5.2-6-10.5a6 6 0 0 1 12 0C18 15.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="10.5" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span>
-        <span class="hubplay__txt"><b>GPS Wialon</b><small>Местоположение и пробег машины</small></span>
+        <span class="hubplay__txt"><b>GPS</b><small>Wialon, ГЛОНАССSoft, Globars и другие</small></span>
         <span class="hubplay__ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </li>
     </ul>
