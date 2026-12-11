@@ -188,6 +188,7 @@ NAV_FEATURES = [
 # в списке «все возможности», но не в меню
 LIST_FEATURES = NAV_FEATURES + [('/features/check/', 'Проверка водителя', 'Реестр, чёрный список, надёжность', 'i-shield')]
 NAV_INTS = [
+ ('/yandex/', 'Яндекс Про', 'Официальный партнёр, автосписание аренды', 'Ресми серіктес, жалдауды автоматты есептен шығару', 'assets/img/int/yandexpro.svg'),
  ('/kaspi-pay/', 'Kaspi Pay', 'Оплата по ссылке, без нашей комиссии', 'Сілтеме арқылы төлем, комиссиясыз', 'assets/img/int/kaspi.png'),
  ('/integrations/egov/', 'eGov mobile', 'Подписание договоров и актов', 'Шарттар мен актілерге қол қою', 'assets/img/int/egov.png'),
  ('/integrations/erap/', 'Штрафы ПДД', 'Постановления с протоколом', 'Хаттамасы бар қаулылар', 'assets/img/int/erap.svg'),
@@ -195,7 +196,6 @@ NAV_INTS = [
  ('/integrations/blacklist/', 'Чёрный список парков', 'Общая база проблемных водителей', 'Проблемалы жүргізушілердің базасы', 'assets/logo/tile-dark-yellow-mark.svg'),
  ('/integrations/wazzup/', 'WhatsApp через Wazzup', 'Переписка и заявки в системе', 'Жүйедегі хат алмасу мен өтінімдер', 'assets/img/int/wazzup.png'),
  ('/integrations/wialon/', 'GPS', 'Wialon, ГЛОНАССSoft, Globars и другие сервисы', 'Wialon, ГЛОНАССSoft, Globars және басқа сервистер', 'assets/img/int/wialon.png'),
- ('/yandex/', 'Яндекс Про', 'Официальный партнёр, автосписание аренды', 'Ресми серіктес, жалдауды автоматты есептен шығару', 'assets/img/int/yandexpro.svg'),
  ('/integrations/ai/', 'ИИ-ассистент', 'Ответы по арендам и деньгам парка', 'Жалдау мен парк ақшасы бойынша жауаптар', 'assets/img/int/ai.svg'),
 ]
 NAV_INT_KK = {'Штрафы ПДД': 'ЖҚЕ айыппұлдары', 'Реестр должников': 'Борышкерлер тізілімі', 'Чёрный список парков': 'Парктердің қара тізімі',
@@ -1177,10 +1177,15 @@ def hub_scene():
   <div class="hubplay__card">
     <header class="hubplay__head">
       <div><small class="hubplay__rent">Аренда <span class="plate plate--sm">015 ADM 02</span></small><b>Сервисы Казахстана</b></div>
-      <span class="hubplay__count"><b data-hubplay-n>0</b> из 6</span>
+      <span class="hubplay__count"><b data-hubplay-n>0</b> из 7</span>
     </header>
     <div class="hubplay__bar"><i></i></div>
     <ul class="hubplay__list">
+      <li class="hubplay__row" style="--i:0">
+        <span class="hubplay__ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 20c0-3.5 3-6 7-6s7 2.5 7 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+        <span class="hubplay__txt"><b>Яндекс Про</b><small>Автосписание аренды с баланса</small></span>
+        <span class="hubplay__ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </li>
       <li class="hubplay__row" style="--i:1">
         <span class="hubplay__ico"><svg viewBox="0 0 24 24"><path d="M4 7h16v10H4z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 11h16" stroke="currentColor" stroke-width="1.8"/></svg></span>
         <span class="hubplay__txt"><b>Kaspi Pay</b><small>9 000 ₸ по ссылке, зачислено в аренду</small></span>
