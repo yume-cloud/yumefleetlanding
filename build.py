@@ -194,7 +194,7 @@ NAV_INTS = [
  ('/integrations/debtors/', 'Реестр должников', 'Проверка водителя до выдачи', 'Көлік берер алдында тексеру', 'assets/img/int/iin.svg'),
  ('/integrations/blacklist/', 'Чёрный список парков', 'Общая база проблемных водителей', 'Проблемалы жүргізушілердің базасы', 'assets/logo/tile-dark-yellow-mark.svg'),
  ('/integrations/wazzup/', 'WhatsApp через Wazzup', 'Переписка и заявки в системе', 'Жүйедегі хат алмасу мен өтінімдер', 'assets/img/int/wazzup.png'),
- ('/integrations/wialon/', 'GPS', 'Wialon, ГЛОНАССSoft, Globars и другие сервисы', 'Wialon, ГЛОНАССSoft, Globars және басқа сервистер', 'assets/img/int/wialon.png'),
+ ('/integrations/wialon/', 'GPS', 'Wialon, ГЛОНАССSoft, Globars и другие сервисы', 'Wialon, ГЛОНАССSoft, Globars және басқа сервистер', 'assets/img/int/gps.svg'),
  ('/yandex/', 'Яндекс Go', 'Официальный партнёр, автосписание аренды', 'Ресми серіктес, жалдауды автоматты есептен шығару', 'assets/img/int/yandex.svg'),
  ('/integrations/ai/', 'ИИ-ассистент', 'Ответы по арендам и деньгам парка', 'Жалдау мен парк ақшасы бойынша жауаптар', 'assets/img/int/ai.svg'),
 ]
@@ -217,10 +217,10 @@ IMG_WH = {'img/gen/INT-egov.webp': (1500, 750), 'img/gen/INT-erap.webp': (1500, 
           'cards/finance.webp': (1167, 1080), 'cards/waybills.webp': (1201, 1080), 'cards/sublease.webp': (1183, 1080),
           'cards/payment.webp': (1221, 1080), 'cards/analytics.webp': (1102, 1080), 'cards/settings.webp': (1295, 1080)}
 
-FEATURE_IMG = {'/features/check/': ('screens/driver-card.webp', 'Проверка водителя до выдачи машины'), '/features/rentals/': ('cards/rent-debt.webp', 'Карточка аренды: стоимость, долг и просрочка'), '/features/buyout/': ('img/gen/F4.webp', 'Аренда под выкуп: машина, взнос и ключи'), '/features/shifts/': ('cards/rent.webp', 'Карточка аренды: машина, водитель и сроки'), '/features/drivers/': ('screens/driver-card.webp', 'Карточка водителя в Yume Fleet'), '/features/vehicles/': ('screens/vehicle-card.webp', 'Карточка машины в Yume Fleet'), '/features/finance/': ('cards/finance.webp', 'Карточка финансов парка: поступления, расходы, отчёты'), '/features/fines/': ('img/gen/F5.webp', 'Штраф ПДД: камера, протокол и срок скидки'), '/features/documents/': ('cards/waybills.webp', 'Карточка путевых листов: выпуск, пробег и история'), '/features/investors/': ('cards/sublease.webp', 'Карточка субаренды: передача авто, договоры и доходы'), '/features/analytics/': ('cards/analytics.webp', 'Карточка аналитики: выручка, утилизация и долг парка'), '/features/leads/': ('cards/drivers.webp', 'Карточка водителей: документы, допуски и график'), '/features/settings/': ('cards/settings.webp', 'Карточка настроек парка: параметры, правила и интеграции'), '/kaspi-pay/': ('img/gen/F3.webp', 'Водитель платит за аренду с телефона'), '/integrations/': ('cards/payment.webp', 'Карточка платежа: сумма, дата и закрытая аренда'), '/perehod/': ('img/gen/F6.webp', 'Переход с Yume Cloud на Yume Fleet'), '/integrations/egov/': ('img/gen/INT-egov.webp', 'Подписание договора через eGov mobile'), '/integrations/erap/': ('img/gen/INT-erap.webp', 'Штраф ПДД привязывается к водителю'), '/integrations/debtors/': ('img/gen/INT-debtors.webp', 'Проверка водителя по реестру должников'), '/integrations/blacklist/': ('img/gen/INT-blacklist.webp', 'Общий чёрный список парков'), '/integrations/wazzup/': ('img/gen/INT-wazzup.webp', 'Заявки из WhatsApp попадают в воронку'), '/integrations/wialon/': ('img/gen/INT-wialon.webp', 'Местоположение и пробег машины через GPS Wialon'), '/integrations/ai/': ('img/gen/INT-ai.webp', 'ИИ-ассистент отвечает по данным парка'), '/features/': ('img/gen/F1.webp', 'Таксопарк на платформе Yume Fleet')}
+FEATURE_IMG = {'/features/check/': ('screens/driver-card.webp', 'Проверка водителя до выдачи машины'), '/features/rentals/': ('cards/rent-debt.webp', 'Карточка аренды: стоимость, долг и просрочка'), '/features/buyout/': ('img/gen/F4.webp', 'Аренда под выкуп: машина, взнос и ключи'), '/features/shifts/': ('cards/rent.webp', 'Карточка аренды: машина, водитель и сроки'), '/features/drivers/': ('screens/driver-card.webp', 'Карточка водителя в Yume Fleet'), '/features/vehicles/': ('screens/vehicle-card.webp', 'Карточка машины в Yume Fleet'), '/features/finance/': ('cards/finance.webp', 'Карточка финансов парка: поступления, расходы, отчёты'), '/features/fines/': ('img/gen/F5.webp', 'Штраф ПДД: камера, протокол и срок скидки'), '/features/documents/': ('cards/waybills.webp', 'Карточка путевых листов: выпуск, пробег и история'), '/features/investors/': ('cards/sublease.webp', 'Карточка субаренды: передача авто, договоры и доходы'), '/features/analytics/': ('cards/analytics.webp', 'Карточка аналитики: выручка, утилизация и долг парка'), '/features/leads/': ('cards/drivers.webp', 'Карточка водителей: документы, допуски и график'), '/features/settings/': ('cards/settings.webp', 'Карточка настроек парка: параметры, правила и интеграции'), '/kaspi-pay/': ('img/gen/F3.webp', 'Водитель платит за аренду с телефона'), '/integrations/': ('cards/payment.webp', 'Карточка платежа: сумма, дата и закрытая аренда'), '/perehod/': ('img/gen/F6.webp', 'Переход с Yume Cloud на Yume Fleet'), '/integrations/egov/': ('img/gen/INT-egov.webp', 'Подписание договора через eGov mobile'), '/integrations/erap/': ('img/gen/INT-erap.webp', 'Штраф ПДД привязывается к водителю'), '/integrations/debtors/': ('img/gen/INT-debtors.webp', 'Проверка водителя по реестру должников'), '/integrations/blacklist/': ('img/gen/INT-blacklist.webp', 'Общий чёрный список парков'), '/integrations/wazzup/': ('img/gen/INT-wazzup.webp', 'Заявки из WhatsApp попадают в воронку'), '/integrations/wialon/': ('img/gen/INT-wialon.webp', 'Местоположение и пробег машины через GPS-сервис'), '/integrations/ai/': ('img/gen/INT-ai.webp', 'ИИ-ассистент отвечает по данным парка'), '/features/': ('img/gen/F1.webp', 'Таксопарк на платформе Yume Fleet')}
 INT_LOGO = {'Kaspi Pay': 'assets/img/int/kaspi.png', 'eGov mobile': 'assets/img/int/egov.png',
             'Штрафы ПДД': 'assets/img/int/erap.svg', 'Реестр должников': 'assets/img/int/iin.svg',
-            'GPS Wialon': 'assets/img/int/wialon.png', 'GPS': 'assets/img/int/wialon.png', 'Wazzup': 'assets/img/int/wazzup.png', 'WhatsApp через Wazzup': 'assets/img/int/wazzup.png',
+            'GPS Wialon': 'assets/img/int/wialon.png', 'GPS': 'assets/img/int/gps.svg', 'Wialon': 'assets/img/int/wialon.png', 'ГЛОНАССSoft': 'assets/img/int/glonasssoft.svg', 'Globars': 'assets/img/int/globars.svg', 'БАКАД': 'assets/img/int/bakad.svg', 'KazToll': 'assets/img/int/kaztoll.svg', 'Wazzup': 'assets/img/int/wazzup.png', 'WhatsApp через Wazzup': 'assets/img/int/wazzup.png',
             'Яндекс Go': 'assets/img/int/yandex.svg', 'Чёрный список парков': 'assets/logo/tile-dark-yellow-mark.svg', 'ИИ-ассистент': 'assets/img/int/ai.svg',
             'Приложение водителя': 'assets/img/int/app.svg',
             'ЖҚЕ айыппұлдары': 'assets/img/int/erap.svg', 'Борышкерлер тізілімі': 'assets/img/int/iin.svg',
@@ -1092,19 +1092,86 @@ def hubcard(small, title, rows):
   </div>
 </div></div>'''
 
-def yandex_scene():
-    return hubcard('Яндекс Флит', 'Парк подключён', [
-        ('user', 'Водители и машины', 'Подтянулись из Яндекс Флит'),
-        ('wallet', 'Автосписание аренды', '9 000 ₸ с баланса Яндекса'),
-        ('doc', 'Долг по аренде', 'Списан с баланса водителя'),
-        ('shield', 'Депозит', 'Пополнен с баланса Яндекса')])
+def tsl(scene, head_small, head_title, rows, total=None):
+    """Две сцены подряд: образная (svg) и кусок интерфейса. Цикл гоняет js [data-tsl], как у остальных сцен главной."""
+    li = ''.join(f'<div class="tsl__r" style="--i:{k}"><span><b>{t}</b><small>{s}</small></span><em class="tsl__v">{v}</em></div>' for k, (t, s, v) in enumerate(rows, 1))
+    tot = f'<div class="tsl__sum" style="--i:{len(rows) + 1}"><span>{total[0]}</span><b>{total[1]}</b></div>' if total else ''
+    return f'''<div class="phero__vis" data-reveal="scale"><div class="tsl" data-tsl data-stage="0" aria-hidden="true">
+  <div class="tsl__frame">
+    <div class="tsl__slide tsl__a">{scene}</div>
+    <div class="tsl__slide tsl__b">
+      <div class="tsl__head"><small>{head_small}</small><b>{head_title} <span class="plate plate--sm">015 ADM 02</span></b></div>
+      {li}{tot}
+    </div>
+  </div>
+  <div class="tsl__dots"><i></i><i></i></div>
+</div></div>'''
 
-def tolls_scene():
-    return hubcard('Платные дороги', 'БАКАД и KazToll', [
-        ('pin', 'БАКАД', 'Проезд 08:42 · 440 ₸'),
-        ('pin', 'KazToll', 'Проезд 17:15 · 650 ₸'),
-        ('user', 'Водитель', 'Проезды на Ерлан С.'),
-        ('wallet', 'Долг по дорогам', '1 090 ₸ на водителе')])
+PILL_OK = '<span class="tsl__pill">{}</span>'
+PILL_Y = '<span class="tsl__pill tsl__pill--y">{}</span>'
+
+def yandex_story():
+    scene = '''<svg viewBox="0 0 480 340" role="img" aria-hidden="true">
+  <path class="tsl__dash" d="M156 168H324" stroke="#C9C9C9" stroke-width="2" fill="none"/>
+  <g class="tsl-an tsl-fly" style="--dl:.2s"><rect x="164" y="98" width="104" height="26" rx="13" fill="#FFF1C4"/><text x="216" y="116" text-anchor="middle" font-size="13" font-weight="700" fill="#0D0D0D">Ерлан С.</text></g>
+  <g class="tsl-an tsl-fly" style="--dl:.7s"><rect x="164" y="128" width="104" height="26" rx="13" fill="#0D0D0D"/><text x="216" y="146" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">015 ADM 02</text></g>
+  <g class="tsl-an tsl-fly" style="--dl:1.2s"><rect x="164" y="68" width="104" height="26" rx="13" fill="#FFF1C4"/><text x="216" y="86" text-anchor="middle" font-size="13" font-weight="700" fill="#0D0D0D">Асхат К.</text></g>
+  <g class="tsl-an tsl-fly" style="--dl:1.9s"><rect x="164" y="190" width="108" height="32" rx="16" fill="#F0B100"/><text x="218" y="211" text-anchor="middle" font-size="14" font-weight="800" fill="#0D0D0D">9 000 ₸</text></g>
+  <g class="tsl-an tsl-fly" style="--dl:2.4s"><rect x="164" y="228" width="108" height="32" rx="16" fill="#F0B100"/><text x="218" y="249" text-anchor="middle" font-size="14" font-weight="800" fill="#0D0D0D">2 000 ₸</text></g>
+  <rect x="28" y="108" width="120" height="120" rx="24" fill="#0D0D0D"/>
+  <path d="M52 186l9-22h38l9 22v18H52z" fill="#F0B100"/><circle cx="68" cy="204" r="7" fill="#fff" stroke="#0D0D0D" stroke-width="3"/><circle cx="92" cy="204" r="7" fill="#fff" stroke="#0D0D0D" stroke-width="3"/>
+  <text x="88" y="150" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Ваш парк</text>
+  <rect x="332" y="108" width="120" height="120" rx="24" fill="#FCE000"/>
+  <text x="392" y="184" text-anchor="middle" font-size="52" font-weight="900" fill="#000">Go</text>
+  <text x="88" y="254" text-anchor="middle" font-size="13" fill="#727272">Yume Fleet</text>
+  <text x="392" y="254" text-anchor="middle" font-size="13" fill="#727272">Яндекс Флит</text>
+  <g class="tsl-an tsl-in" style="--dl:3.2s"><circle cx="148" cy="108" r="14" fill="#1F9D5B"/><path d="M141 108l5 5 9-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text class="tsl-an tsl-io" style="--dl:.1s;--du:2.7s" x="240" y="305" text-anchor="middle" font-size="16" font-weight="700" fill="#0D0D0D">Водители и машины подтягиваются сами</text>
+  <text class="tsl-an tsl-in" style="--dl:2.8s" x="240" y="305" text-anchor="middle" font-size="16" font-weight="700" fill="#0D0D0D">Аренда и депозит с баланса Яндекса</text>
+</svg>'''
+    return tsl(scene, 'Яндекс Флит · автосписание', 'Ерлан С.', [
+        ('Баланс в Яндексе', 'Пополняет водитель', '14 200 ₸'),
+        ('Аренда за день', 'Автосписание', '9 000 ₸ ' + PILL_OK.format('Списано')),
+        ('Долг по аренде', 'Закрыт с баланса', '0 ₸'),
+        ('Депозит', 'Пополнение с баланса Яндекса', '+ 2 000 ₸')])
+
+def share_story():
+    scene = '''<svg viewBox="0 0 480 340" role="img" aria-hidden="true">
+  <text x="240" y="38" text-anchor="middle" font-size="15" font-weight="700" fill="#727272">Касса смены 18 000 ₸</text>
+  <path d="M240 50v26" stroke="#C9C9C9" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M232 70l8 9 8-9" stroke="#C9C9C9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <circle cx="240" cy="170" r="78" fill="none" stroke="#0D0D0D" stroke-width="38"/>
+  <circle class="tsl-an tsl-share" style="opacity:1" cx="240" cy="170" r="78" fill="none" stroke="#F0B100" stroke-width="38" stroke-dasharray="0 490.1" transform="rotate(-90 240 170)"/>
+  <text class="tsl-an tsl-seg" style="--dl:.15s" x="240" y="182" text-anchor="middle" font-size="34" font-weight="900" fill="#0D0D0D">50/50</text>
+  <text class="tsl-an tsl-seg" style="--dl:1.95s" x="240" y="182" text-anchor="middle" font-size="34" font-weight="900" fill="#0D0D0D">60/40</text>
+  <text class="tsl-an tsl-seg tsl-seg--last" style="--dl:3.75s" x="240" y="182" text-anchor="middle" font-size="34" font-weight="900" fill="#0D0D0D">70/30</text>
+  <circle cx="92" cy="292" r="8" fill="#F0B100"/><text x="108" y="297" font-size="15" font-weight="700" fill="#0D0D0D">Доля парка</text>
+  <circle cx="276" cy="292" r="8" fill="#0D0D0D"/><text x="292" y="297" font-size="15" font-weight="700" fill="#0D0D0D">Остаётся водителю</text>
+  <text x="240" y="328" text-anchor="middle" font-size="13" fill="#727272">Процент задаёте вы</text>
+</svg>'''
+    return tsl(scene, 'Смена · Яндекс Флит', 'Ерлан С.', [
+        ('Касса смены', 'Заказы за вычетом комиссий Яндекса', '18 000 ₸'),
+        ('Доля парка', '50% от кассы', '9 000 ₸'),
+        ('Водителю', 'Остаётся после доли', '9 000 ₸')], ('Списано с баланса Яндекса', '9 000 ₸'))
+
+def tolls_story():
+    scene = '''<svg viewBox="0 0 480 340" role="img" aria-hidden="true">
+  <text class="tsl-an tsl-io" style="--dl:.1s;--du:2.6s" x="240" y="40" text-anchor="middle" font-size="16" font-weight="700" fill="#0D0D0D">Машина проезжает платный участок</text>
+  <text class="tsl-an tsl-in" style="--dl:2.7s" x="240" y="40" text-anchor="middle" font-size="16" font-weight="700" fill="#0D0D0D">Долг ложится на водителя за рулём</text>
+  <rect x="0" y="190" width="480" height="84" fill="#2A2A2A"/>
+  <path class="tsl__dash" d="M0 232H480" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/>
+  <g class="tsl-an tsl-drive" style="opacity:1"><rect x="0" y="222" width="84" height="30" rx="10" fill="#F0B100"/><rect x="16" y="203" width="50" height="26" rx="9" fill="#F0B100"/><rect x="22" y="209" width="16" height="14" rx="3" fill="#fff"/><rect x="42" y="209" width="16" height="14" rx="3" fill="#fff"/><circle cx="20" cy="254" r="9" fill="#0D0D0D"/><circle cx="64" cy="254" r="9" fill="#0D0D0D"/></g>
+  <path d="M146 190V110M234 190V110" stroke="#0D0D0D" stroke-width="6" stroke-linecap="round"/><rect x="132" y="84" width="116" height="30" rx="8" fill="#0D0D0D"/><text x="190" y="105" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">БАКАД</text>
+  <path d="M306 190V110M394 190V110" stroke="#0D0D0D" stroke-width="6" stroke-linecap="round"/><rect x="292" y="84" width="116" height="30" rx="8" fill="#F0B100"/><text x="350" y="105" text-anchor="middle" font-size="14" font-weight="800" fill="#0D0D0D">KazToll</text>
+  <g class="tsl-an tsl-drop" style="--dl:1.45s;--dx:40px;--dy:112px"><rect x="150" y="124" width="82" height="26" rx="13" fill="#D6453D"/><text x="191" y="142" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">−440 ₸</text></g>
+  <g class="tsl-an tsl-drop" style="--dl:2.35s;--dx:-50px;--dy:112px"><rect x="310" y="124" width="82" height="26" rx="13" fill="#D6453D"/><text x="351" y="142" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">−650 ₸</text></g>
+  <rect x="130" y="284" width="220" height="44" rx="14" fill="#F3F3F3"/><circle cx="156" cy="306" r="13" fill="#0D0D0D"/><text x="156" y="311" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">Е</text>
+  <text x="178" y="311" font-size="15" font-weight="700" fill="#0D0D0D">Ерлан С.</text>
+  <text class="tsl-an tsl-io" style="--dl:1.9s;--du:1.2s" x="336" y="311" text-anchor="end" font-size="15" font-weight="800" fill="#D6453D">440 ₸</text>
+  <text class="tsl-an tsl-in" style="--dl:3.1s" x="336" y="311" text-anchor="end" font-size="15" font-weight="800" fill="#D6453D">1 090 ₸</text>
+</svg>'''
+    return tsl(scene, 'Платные дороги', 'Ерлан С.', [
+        ('БАКАД', 'Проезд 08:42', '440 ₸ ' + PILL_Y.format('На водителе')),
+        ('KazToll', 'Проезд 17:15', '650 ₸ ' + PILL_Y.format('На водителе'))], ('Долг по дорогам', '1 090 ₸'))
 
 def hub_scene():
     return '''<div class="phero__vis" data-reveal="scale"><div class="hubplay" data-hubplay data-step="0" aria-hidden="true">
@@ -1387,13 +1454,13 @@ def wazzup_scene():
 </div></div>'''
 
 def wialon_scene():
-    return '''<div class="phero__vis" data-reveal="scale"><div class="gpsplay" data-gpsplay data-step="0" aria-label="Карточка машины 015 ADM 02: местоположение по трекеру Wialon и пробег">
+    return '''<div class="phero__vis" data-reveal="scale"><div class="gpsplay" data-gpsplay data-step="0" aria-label="Карточка машины 015 ADM 02: местоположение по GPS-трекеру и пробег">
   <div class="gpsplay__head">
     <div class="gpsplay__car">
       <span class="plate">015 ADM 02</span>
       <div><b>Chevrolet Cobalt</b><span>2022 · в аренде</span></div>
     </div>
-    <span class="gpsplay__src"><i></i>Wialon</span>
+    <span class="gpsplay__src"><i></i>GPS-трекер</span>
   </div>
 
   <section class="gpsplay__tile gpsplay__tile--map">
@@ -1940,7 +2007,7 @@ def home():
 </section>
 '''
     # promo 3: выкуп — drawn card; promo 4: штрафы — screenshot
-    p3, p4, p5, p6 = pr[2], pr[3], pr[4], pr[5]
+    p3, p4, p5, p6, p7 = pr[2], pr[3], pr[4], pr[5], pr[6]
     out += f'''<section class="section" id="buyout">
   <div class="wrap promo">
     <div class="promo__vis" data-reveal="scale">
@@ -1976,13 +2043,19 @@ def home():
 <section class="section" id="yandex">
   <div class="wrap promo">
     <div data-reveal="left">{eyebrow(p5)}<h2>{inline(p5['title'])}</h2><p class="lead" style="margin-top:18px">{inline(p5['paras'][0])}</p>{checks(p5['items'])}<a class="btn" href="{href("/yandex/", R)}">{p5['button'] or T("more")} <svg><use href="#i-arrow"/></svg></a></div>
-    {yandex_scene()}
+    {yandex_story()}
   </div>
 </section>
-<section class="section section--card" id="tolls">
+<section class="section section--card" id="share">
   <div class="wrap promo promo--rev">
-    {tolls_scene()}
+    {share_story()}
     <div data-reveal="right">{eyebrow(p6)}<h2>{inline(p6['title'])}</h2><p class="lead" style="margin-top:18px">{inline(p6['paras'][0])}</p>{checks(p6['items'])}</div>
+  </div>
+</section>
+<section class="section" id="tolls">
+  <div class="wrap promo">
+    <div data-reveal="left">{eyebrow(p7)}<h2>{inline(p7['title'])}</h2><p class="lead" style="margin-top:18px">{inline(p7['paras'][0])}</p>{checks(p7['items'])}</div>
+    {tolls_story()}
   </div>
 </section>
 '''
@@ -2039,7 +2112,7 @@ def inner(p):
         PAGE_EB = {'/features/': T('features'), '/integrations/': T('integrations')}.get(rp, strip_md(p['title']).split(' — ')[0].split(':')[0])
     body = ''
     if hero:
-        vis = {'/features/rentals/': rent_scene, '/features/drivers/': driver_scene, '/features/check/': drv_scene, '/features/vehicles/': vehicle_scene, '/features/finance/': finance_scene, '/features/fines/': lambda: fines_scene(R), '/features/documents/': documents_scene, '/features/investors/': investors_scene, '/features/buyout/': buyout_scene, '/features/shifts/': shifts_scene, '/features/analytics/': analytics_scene, '/features/leads/': leads_scene, '/features/settings/': settings_scene, '/kaspi-pay/': kaspi_scene, '/integrations/': hub_scene, '/integrations/egov/': egov_scene, '/integrations/erap/': erap_scene, '/integrations/debtors/': debtors_scene, '/integrations/blacklist/': blacklist_scene, '/integrations/wazzup/': wazzup_scene, '/integrations/wialon/': wialon_scene, '/integrations/ai/': ai_scene, '/perehod/': perehod_scene, '/yandex/': yandex_scene}.get(rp)
+        vis = {'/features/rentals/': rent_scene, '/features/drivers/': driver_scene, '/features/check/': drv_scene, '/features/vehicles/': vehicle_scene, '/features/finance/': finance_scene, '/features/fines/': lambda: fines_scene(R), '/features/documents/': documents_scene, '/features/investors/': investors_scene, '/features/buyout/': buyout_scene, '/features/shifts/': shifts_scene, '/features/analytics/': analytics_scene, '/features/leads/': leads_scene, '/features/settings/': settings_scene, '/kaspi-pay/': kaspi_scene, '/integrations/': hub_scene, '/integrations/egov/': egov_scene, '/integrations/erap/': erap_scene, '/integrations/debtors/': debtors_scene, '/integrations/blacklist/': blacklist_scene, '/integrations/wazzup/': wazzup_scene, '/integrations/wialon/': wialon_scene, '/integrations/ai/': ai_scene, '/perehod/': perehod_scene, '/yandex/': yandex_story}.get(rp)
         body += phero(hero, crumbs_for(p, R), R, img=None if vis else FEATURE_IMG.get(rp), logo=int_logo(rp, R), vis=vis() if vis else '')
         desc = strip_md(' '.join(hero['paras']))[:300]
     else:
