@@ -759,11 +759,11 @@
     };
     new IntersectionObserver(es => { if (es[0].isIntersecting && !started) { started = true; loop(); } }, { threshold: .05 }).observe(hub);
   });
-  /* tsl: две сцены подряд — образная, затем кусок интерфейса; цикл, старт при появлении в экране */
+  /* tsl: одна непрерывная сцена — образная часть плавно перетекает в интерфейс внутри того же кадра (переход 1.6 с в css); цикл, старт при появлении в экране */
   document.querySelectorAll('[data-tsl]').forEach(el => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) { el.dataset.stage = 'b'; return; }
     const wait = ms => new Promise(r => setTimeout(r, ms));
-    const a = +el.dataset.a || 5600, b = +el.dataset.b || 6200;
+    const a = +el.dataset.a || 5000, b = +el.dataset.b || 5800;
     let started = false;
     const loop = async () => { while (true) { el.dataset.stage = 'a'; await wait(a); el.dataset.stage = 'b'; await wait(b); } };
     new IntersectionObserver(es => { if (es[0].isIntersecting && !started) { started = true; loop(); } }, { threshold: .25 }).observe(el);
