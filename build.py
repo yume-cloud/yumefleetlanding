@@ -27,7 +27,7 @@ UI = {
    f_name='Имя', f_name_ph='Как к вам обращаться', f_phone='Телефон', f_cars='Сколько машин в парке', f_cars_opts=['до 10 машин', '10–30 машин', '30–100 машин', '100+ машин'], f_city='Город', f_city_ph='Алматы', f_consent='Согласен на обработку персональных данных в соответствии с', f_policy='политикой конфиденциальности', f_ok='Заявка отправлена', f_ok_sub='Перезвоним в течение 15 минут в рабочее время.',
    cta_eyebrow='Демо', cta_list=['Перезвоним в течение 15 минут в рабочее время', 'Показываем на примере парка вашего размера', 'Данные переносим мы, парк продолжает работать'], cta_wa='Или напишите в WhatsApp', cta_default='Записаться на демо', cta_lead='Покажем систему за 20 минут на примере парка вашего размера.',
    more='Подробнее', step='ШАГ', how='Как это работает', faq_lead='Остальное покажем на демо за 20 минут.', faq_eyebrow='FAQ', wa_btn='Написать в WhatsApp',
-   partner='Официальный партнёр Яндекс Go', partner_alt='Яндекс Go', trust=['Посуточно и под выкуп', 'Kaspi Pay без нашей комиссии', 'Подпись через eGov'], hero_alt='Главный экран Yume Fleet: выручка, машины в аренде, долги',
+   partner='Официальный партнёр Яндекс Про', partner_alt='Яндекс Про', trust=['Посуточно и под выкуп', 'Kaspi Pay без нашей комиссии', 'Подпись через eGov'], hero_alt='Главный экран Yume Fleet: выручка, машины в аренде, долги',
    fl1=('Просрочено · 3 дня', 'Ерлан С. · Chevrolet Cobalt'), fl2=('Новый штраф ПДД', '348 KBA 02 · привязан к водителю'), fl3=('Kaspi Pay · без комиссии', '+ 9 000 ₸ · зачислено в аренду'),
    ledger_head='Аренды · с просрочкой', ledger_live='обновляется в реальном времени', ledger_cols=['Водитель', 'Машина', 'Ставка', 'Баланс'], ledger_foot='Долг по парку сегодня',
    drv_cap1='Оплата по ссылке · уже сейчас', drv_cap2='Приложение водителя', drv_alt1='Страница оплаты аренды по ссылке Kaspi Pay', drv_alt2='Приложение водителя Yume Fleet', soon='скоро',
@@ -49,7 +49,7 @@ UI = {
    f_name='Аты', f_name_ph='Сізге қалай жүгінуге болады', f_phone='Телефон', f_cars='Паркте қанша көлік', f_cars_opts=['10 көлікке дейін', '10–30 көлік', '30–100 көлік', '100+ көлік'], f_city='Қала', f_city_ph='Алматы', f_consent='Жеке деректерімді өңдеуге келісемін,', f_policy='құпиялылық саясатына сәйкес', f_ok='Өтінім жіберілді', f_ok_sub='Жұмыс уақытында 15 минут ішінде қайта қоңырау шаламыз.',
    cta_eyebrow='Демо', cta_list=['Жұмыс уақытында 15 минут ішінде қайта қоңырау шаламыз', 'Сіздің парк көлеміндегі мысалда көрсетеміз', 'Деректерді біз көшіреміз, парк жұмысын жалғастырады'], cta_wa='Немесе WhatsApp-қа жазыңыз', cta_default='Демоға жазылу', cta_lead='Жүйені 20 минутта сіздің парк көлеміндегі мысалда көрсетеміз.',
    more='Толығырақ', step='ҚАДАМ', how='Қалай жұмыс істейді', faq_lead='Қалғанын 20 минуттық демода көрсетеміз.', faq_eyebrow='Сұрақ-жауап', wa_btn='WhatsApp-қа жазу',
-   partner='Яндекс Go ресми серіктесі', partner_alt='Яндекс Go', trust=['Тәуліктік және сатып алумен', 'Kaspi Pay біздің комиссиямызсыз', 'eGov арқылы қол қою'], hero_alt='Yume Fleet басты экраны: түсім, жалдаудағы көліктер, қарыздар',
+   partner='Яндекс Про ресми серіктесі', partner_alt='Яндекс Про', trust=['Тәуліктік және сатып алумен', 'Kaspi Pay біздің комиссиямызсыз', 'eGov арқылы қол қою'], hero_alt='Yume Fleet басты экраны: түсім, жалдаудағы көліктер, қарыздар',
    fl1=('Мерзімі өткен · 3 күн', 'Ерлан С. · Chevrolet Cobalt'), fl2=('Жаңа ЖҚЕ айыппұлы', '348 KBA 02 · жүргізушіге байланды'), fl3=('Kaspi Pay · комиссиясыз', '+ 9 000 ₸ · жалдауға түсті'),
    ledger_head='Жалдаулар · мерзімі өткен', ledger_live='нақты уақытта жаңарады', ledger_cols=['Жүргізуші', 'Көлік', 'Мөлшерлеме', 'Баланс'], ledger_foot='Парк бойынша бүгінгі қарыз',
    drv_cap1='Сілтеме арқылы төлем · қазірдің өзінде', drv_cap2='Жүргізуші қосымшасы', drv_alt1='Kaspi Pay сілтемесі арқылы жалдау төлемі беті', drv_alt2='Yume Fleet жүргізуші қосымшасы', soon='жақында',
@@ -195,7 +195,7 @@ NAV_INTS = [
  ('/integrations/blacklist/', 'Чёрный список парков', 'Общая база проблемных водителей', 'Проблемалы жүргізушілердің базасы', 'assets/logo/tile-dark-yellow-mark.svg'),
  ('/integrations/wazzup/', 'WhatsApp через Wazzup', 'Переписка и заявки в системе', 'Жүйедегі хат алмасу мен өтінімдер', 'assets/img/int/wazzup.png'),
  ('/integrations/wialon/', 'GPS', 'Wialon, ГЛОНАССSoft, Globars и другие сервисы', 'Wialon, ГЛОНАССSoft, Globars және басқа сервистер', 'assets/img/int/wialon.png'),
- ('/yandex/', 'Яндекс Go', 'Официальный партнёр, автосписание аренды', 'Ресми серіктес, жалдауды автоматты есептен шығару', 'assets/img/int/yandex.png'),
+ ('/yandex/', 'Яндекс Про', 'Официальный партнёр, автосписание аренды', 'Ресми серіктес, жалдауды автоматты есептен шығару', 'assets/img/int/yandexpro.svg'),
  ('/integrations/ai/', 'ИИ-ассистент', 'Ответы по арендам и деньгам парка', 'Жалдау мен парк ақшасы бойынша жауаптар', 'assets/img/int/ai.svg'),
 ]
 NAV_INT_KK = {'Штрафы ПДД': 'ЖҚЕ айыппұлдары', 'Реестр должников': 'Борышкерлер тізілімі', 'Чёрный список парков': 'Парктердің қара тізімі',
@@ -221,7 +221,7 @@ FEATURE_IMG = {'/features/check/': ('screens/driver-card.webp', 'Проверк�
 INT_LOGO = {'Kaspi Pay': 'assets/img/int/kaspi.png', 'eGov mobile': 'assets/img/int/egov.png',
             'Штрафы ПДД': 'assets/img/int/erap.svg', 'Реестр должников': 'assets/img/int/iin.svg',
             'GPS Wialon': 'assets/img/int/wialon.png', 'Wialon': 'assets/img/int/wialon.png', 'ГЛОНАССSoft': 'assets/img/int/glonasssoft.svg', 'Globars': 'assets/img/int/globars.png', 'KazToll': 'assets/img/int/kaztoll.png', 'Wazzup': 'assets/img/int/wazzup.png', 'WhatsApp через Wazzup': 'assets/img/int/wazzup.png',
-            'Яндекс Go': 'assets/img/int/yandex.png', 'Чёрный список парков': 'assets/logo/tile-dark-yellow-mark.svg', 'ИИ-ассистент': 'assets/img/int/ai.svg',
+            'Яндекс Про': 'assets/img/int/yandexpro.svg', 'Чёрный список парков': 'assets/logo/tile-dark-yellow-mark.svg', 'ИИ-ассистент': 'assets/img/int/ai.svg',
             'Приложение водителя': 'assets/img/int/app.svg',
             'ЖҚЕ айыппұлдары': 'assets/img/int/erap.svg', 'Борышкерлер тізілімі': 'assets/img/int/iin.svg',
             'Парктердің қара тізімі': 'assets/logo/tile-dark-yellow-mark.svg', 'ЖИ-ассистент': 'assets/img/int/ai.svg'}
@@ -1121,7 +1121,7 @@ def yandex_story():
   <path d="M52 186l9-22h38l9 22v18H52z" fill="#F0B100"/><circle cx="68" cy="204" r="7" fill="#fff" stroke="#0D0D0D" stroke-width="3"/><circle cx="92" cy="204" r="7" fill="#fff" stroke="#0D0D0D" stroke-width="3"/>
   <text x="88" y="150" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Ваш парк</text>
   <rect x="332" y="108" width="120" height="120" rx="24" fill="#FCE000"/>
-  <text x="392" y="184" text-anchor="middle" font-size="52" font-weight="900" fill="#000">Go</text>
+  <text x="392" y="184" text-anchor="middle" font-size="44" font-weight="900" fill="#000">Про</text>
   <text x="88" y="254" text-anchor="middle" font-size="13" fill="#727272">Yume Fleet</text>
   <text x="392" y="254" text-anchor="middle" font-size="13" fill="#727272">Яндекс Флит</text>
   <g class="tsl-an tsl-in" style="--dl:3.2s"><circle cx="148" cy="108" r="14" fill="#1F9D5B"/><path d="M141 108l5 5 9-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
@@ -1949,7 +1949,7 @@ def home():
   <div class="hero__checks"></div>
   <div class="wrap">
     <div class="hero__inner">
-      <p class="hero__partner"><img src="{R}assets/img/int/yandex.png" width="22" height="22" alt="{T("partner_alt")}"><span>{T("partner")}</span></p>
+      <p class="hero__partner"><img src="{R}assets/img/int/yandexpro.svg" width="22" height="22" alt="{T("partner_alt")}"><span>{T("partner")}</span></p>
       <h1>{h1}</h1>
       <p class="lead">{inline(hero['paras'][0])}</p>
       <div class="hero__ctas">
