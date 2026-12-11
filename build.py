@@ -195,7 +195,7 @@ NAV_INTS = [
  ('/integrations/blacklist/', 'Чёрный список парков', 'Общая база проблемных водителей', 'Проблемалы жүргізушілердің базасы', 'assets/logo/tile-dark-yellow-mark.svg'),
  ('/integrations/wazzup/', 'WhatsApp через Wazzup', 'Переписка и заявки в системе', 'Жүйедегі хат алмасу мен өтінімдер', 'assets/img/int/wazzup.png'),
  ('/integrations/wialon/', 'GPS', 'Wialon, ГЛОНАССSoft, Globars и другие сервисы', 'Wialon, ГЛОНАССSoft, Globars және басқа сервистер', 'assets/img/int/wialon.png'),
- ('/yandex/', 'Яндекс Go', 'Официальный партнёр, автосписание аренды', 'Ресми серіктес, жалдауды автоматты есептен шығару', 'assets/img/int/yandex.svg'),
+ ('/yandex/', 'Яндекс Go', 'Официальный партнёр, автосписание аренды', 'Ресми серіктес, жалдауды автоматты есептен шығару', 'assets/img/int/yandex.png'),
  ('/integrations/ai/', 'ИИ-ассистент', 'Ответы по арендам и деньгам парка', 'Жалдау мен парк ақшасы бойынша жауаптар', 'assets/img/int/ai.svg'),
 ]
 NAV_INT_KK = {'Штрафы ПДД': 'ЖҚЕ айыппұлдары', 'Реестр должников': 'Борышкерлер тізілімі', 'Чёрный список парков': 'Парктердің қара тізімі',
@@ -221,7 +221,7 @@ FEATURE_IMG = {'/features/check/': ('screens/driver-card.webp', 'Проверк�
 INT_LOGO = {'Kaspi Pay': 'assets/img/int/kaspi.png', 'eGov mobile': 'assets/img/int/egov.png',
             'Штрафы ПДД': 'assets/img/int/erap.svg', 'Реестр должников': 'assets/img/int/iin.svg',
             'GPS Wialon': 'assets/img/int/wialon.png', 'Wialon': 'assets/img/int/wialon.png', 'ГЛОНАССSoft': 'assets/img/int/glonasssoft.svg', 'Globars': 'assets/img/int/globars.png', 'KazToll': 'assets/img/int/kaztoll.png', 'Wazzup': 'assets/img/int/wazzup.png', 'WhatsApp через Wazzup': 'assets/img/int/wazzup.png',
-            'Яндекс Go': 'assets/img/int/yandex.svg', 'Чёрный список парков': 'assets/logo/tile-dark-yellow-mark.svg', 'ИИ-ассистент': 'assets/img/int/ai.svg',
+            'Яндекс Go': 'assets/img/int/yandex.png', 'Чёрный список парков': 'assets/logo/tile-dark-yellow-mark.svg', 'ИИ-ассистент': 'assets/img/int/ai.svg',
             'Приложение водителя': 'assets/img/int/app.svg',
             'ЖҚЕ айыппұлдары': 'assets/img/int/erap.svg', 'Борышкерлер тізілімі': 'assets/img/int/iin.svg',
             'Парктердің қара тізімі': 'assets/logo/tile-dark-yellow-mark.svg', 'ЖИ-ассистент': 'assets/img/int/ai.svg'}
@@ -1949,7 +1949,7 @@ def home():
   <div class="hero__checks"></div>
   <div class="wrap">
     <div class="hero__inner">
-      <p class="hero__partner"><img src="{R}assets/img/int/yandex.svg" width="22" height="22" alt="{T("partner_alt")}"><span>{T("partner")}</span></p>
+      <p class="hero__partner"><img src="{R}assets/img/int/yandex.png" width="22" height="22" alt="{T("partner_alt")}"><span>{T("partner")}</span></p>
       <h1>{h1}</h1>
       <p class="lead">{inline(hero['paras'][0])}</p>
       <div class="hero__ctas">
@@ -2033,16 +2033,16 @@ def home():
     <div data-reveal="right">{eyebrow(p3)}<h2>{inline(p3['title'])}</h2><p class="lead" style="margin-top:18px">{inline(p3['paras'][0])}</p>{checks(p3['items'])}<a class="link" href="{href("/features/buyout/", R)}">{T("more_buyout")} <svg><use href="#i-arrow"/></svg></a></div>
   </div>
 </section>
-<section class="section section--card" id="fines">
-  <div class="wrap promo">
-    <div data-reveal="left">{eyebrow(p4)}<h2>{inline(p4['title'])}</h2><p class="lead" style="margin-top:18px">{inline(p4['paras'][0])}</p>{checks(p4['items'])}<a class="link" href="{href("/features/fines/", R)}">{T("more_fines")} <svg><use href="#i-arrow"/></svg></a></div>
-    {fines_scene(R)}
-  </div>
-</section>
 <section class="section" id="yandex">
   <div class="wrap promo">
     <div data-reveal="left">{eyebrow(p5)}<h2>{inline(p5['title'])}</h2><p class="lead" style="margin-top:18px">{inline(p5['paras'][0])}</p>{checks(p5['items'])}<a class="btn" href="{href("/yandex/", R)}">{p5['button'] or T("more")} <svg><use href="#i-arrow"/></svg></a></div>
     {yandex_story()}
+  </div>
+</section>
+<section class="section section--card" id="fines">
+  <div class="wrap promo">
+    <div data-reveal="left">{eyebrow(p4)}<h2>{inline(p4['title'])}</h2><p class="lead" style="margin-top:18px">{inline(p4['paras'][0])}</p>{checks(p4['items'])}<a class="link" href="{href("/features/fines/", R)}">{T("more_fines")} <svg><use href="#i-arrow"/></svg></a></div>
+    {fines_scene(R)}
   </div>
 </section>
 <section class="section section--card" id="share">
