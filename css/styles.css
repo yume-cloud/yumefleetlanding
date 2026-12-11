@@ -1326,7 +1326,7 @@ i.setplay__sw{cursor:default}
 
 .hubplay{position:relative;width:100%;max-width:520px;margin-inline:auto;font-feature-settings:"ss01","cv11";--n:0}
 .hubplay__card{position:relative;background:#fff;border:1px solid #E3E3E3;border-radius:16px;padding:20px;box-shadow:0 24px 60px -28px rgba(13,13,13,.28);display:flex;flex-direction:column;gap:14px;color:#0D0D0D;transition:border-color .5s}
-.hubplay[data-step="6"] .hubplay__card{border-color:#F0B100}
+.hubplay.is-done .hubplay__card{border-color:#F0B100}
 .hubplay__head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .hubplay__head div{display:grid;gap:2px}
 .hubplay__head small{color:#727272;font-size:13px}
@@ -1334,9 +1334,9 @@ i.setplay__sw{cursor:default}
 .hubplay__rent{display:inline-flex;align-items:center;gap:6px}
 .hubplay__head div{gap:4px}
 .hubplay__count{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 10px;border-radius:999px;background:#F3F3F3;color:#727272;font-size:12px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums;transition:background .4s,color .4s}
-.hubplay[data-step="6"] .hubplay__count{background:#F0B100;color:#0D0D0D}
+.hubplay.is-done .hubplay__count{background:#F0B100;color:#0D0D0D}
 .hubplay__bar{height:6px;border-radius:3px;background:#EDEDED;overflow:hidden;margin-top:-4px}
-.hubplay__bar i{display:block;height:100%;width:calc(var(--n) * 16.667%);border-radius:3px;background:#F0B100;transition:width .6s cubic-bezier(.22,1,.36,1)}
+.hubplay__bar i{display:block;height:100%;width:calc(var(--n) / var(--t,6) * 100%);border-radius:3px;background:#F0B100;transition:width .6s cubic-bezier(.22,1,.36,1)}
 .hubplay__list{list-style:none;margin:0;padding:0;display:grid;border-top:1px solid #EDEDED}
 .hubplay__row{display:grid;grid-template-columns:34px 1fr 22px;align-items:center;gap:12px;min-height:54px;padding:8px 0;border-bottom:1px solid #EDEDED;opacity:.42;transition:opacity .5s}
 .hubplay__row.is-on{opacity:1}
@@ -1351,7 +1351,7 @@ i.setplay__sw{cursor:default}
 .hubplay__ok svg{width:14px;height:14px}
 .hubplay__row.is-on .hubplay__ok{opacity:1;transform:none}
 .hubplay__foot{margin:0;font-size:13px;font-weight:700;opacity:0;transform:translateY(6px);transition:opacity .45s,transform .5s cubic-bezier(.22,1,.36,1);transition-delay:.35s}
-.hubplay[data-step="6"] .hubplay__foot{opacity:1;transform:none}
+.hubplay.is-done .hubplay__foot{opacity:1;transform:none}
 .hubplay.is-static *{transition:none!important}
 @media (prefers-reduced-motion:reduce){.hubplay *{transition:none!important}}
 

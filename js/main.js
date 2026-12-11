@@ -732,32 +732,33 @@
     }, { threshold: .35 }).observe(root);
   })();
   /* scene hub */
-  /* hub: six Kazakhstan services light up one by one around rental 015 ADM 02, no cursor */
-  (() => {
-    const hub = document.querySelector('[data-hubplay]');
-    if (!hub) return;
+  /* hub: rows of a card light up one by one, no cursor; used by the integrations hub and the home blocks Yandex / tolls */
+  document.querySelectorAll('[data-hubplay]').forEach(hub => {
     const wait = ms => new Promise(r => setTimeout(r, ms));
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const narrow = matchMedia('(max-width: 900px)').matches;
     const rows = [...hub.querySelectorAll('.hubplay__row')];
+    const total = rows.length;
     const num = hub.querySelector('[data-hubplay-n]');
+    hub.style.setProperty('--t', total);
     const set = n => {
       hub.dataset.step = String(n);
       hub.style.setProperty('--n', n);
+      hub.classList.toggle('is-done', n === total);
       num.textContent = String(n);
       rows.forEach((r, i) => r.classList.toggle('is-on', i < n));
     };
-    if (reduced || narrow) { hub.classList.add('is-static'); set(6); return; }
+    if (reduced || narrow) { hub.classList.add('is-static'); set(total); return; }
     let started = false;
     const loop = async () => {
       while (true) {
         set(0);
         await wait(900);
-        for (let n = 1; n <= 6; n++) { set(n); await wait(n === 6 ? 3400 : 720); }
+        for (let n = 1; n <= total; n++) { set(n); await wait(n === total ? 3400 : 720); }
       }
     };
     new IntersectionObserver(es => { if (es[0].isIntersecting && !started) { started = true; loop(); } }, { threshold: .05 }).observe(hub);
-  })();
+  });
   /* scene egov */
   /* egov scene: driver's phone — contract waits for signature → cursor taps «Подписать в eGov mobile» → eGov sheet, bar travels 0 → 100 % → status «Подписан», PDF card grows in. No SMS code is shown. Scope: [data-egovplay] */
   (() => {

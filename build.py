@@ -195,6 +195,7 @@ NAV_INTS = [
  ('/integrations/blacklist/', 'Чёрный список парков', 'Общая база проблемных водителей', 'Проблемалы жүргізушілердің базасы', 'assets/logo/tile-dark-yellow-mark.svg'),
  ('/integrations/wazzup/', 'WhatsApp через Wazzup', 'Переписка и заявки в системе', 'Жүйедегі хат алмасу мен өтінімдер', 'assets/img/int/wazzup.png'),
  ('/integrations/wialon/', 'GPS', 'Wialon, ГЛОНАССSoft, Globars и другие сервисы', 'Wialon, ГЛОНАССSoft, Globars және басқа сервистер', 'assets/img/int/wialon.png'),
+ ('/yandex/', 'Яндекс Go', 'Официальный партнёр, автосписание аренды', 'Ресми серіктес, жалдауды автоматты есептен шығару', 'assets/img/int/yandex.svg'),
  ('/integrations/ai/', 'ИИ-ассистент', 'Ответы по арендам и деньгам парка', 'Жалдау мен парк ақшасы бойынша жауаптар', 'assets/img/int/ai.svg'),
 ]
 NAV_INT_KK = {'Штрафы ПДД': 'ЖҚЕ айыппұлдары', 'Реестр должников': 'Борышкерлер тізілімі', 'Чёрный список парков': 'Парктердің қара тізімі',
@@ -1062,6 +1063,48 @@ def kaspi_scene():
   <svg class="kpay__cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5v15.2l4.1-3.7 3.2 6.4 2.1-.9-3.2-6.3 5.6-.3z"/></svg>
 </div></div>'''
 
+HUB_ICONS = {
+    'user': '<circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.5 3-6 7-6s7 2.5 7 6" stroke-linecap="round"/>',
+    'wallet': '<path d="M4 7h16v10H4z"/><path d="M4 11h16"/>',
+    'pin': '<path d="M12 21s-6-5.2-6-10.5a6 6 0 0 1 12 0C18 15.8 12 21 12 21z" stroke-linejoin="round"/><circle cx="12" cy="10.5" r="2.2"/>',
+    'doc': '<path d="M6 3h9l4 4v14H6z" stroke-linejoin="round"/><path d="M9 14l2 2 4-5" stroke-linecap="round" stroke-linejoin="round"/>',
+    'shield': '<path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z" stroke-linejoin="round"/>',
+}
+def hubcard(small, title, rows):
+    """Карточка hubplay (та же вёрстка и тот же js, что у хаба интеграций): строки включаются по одной."""
+    li = ''.join(f'''
+      <li class="hubplay__row" style="--i:{k}">
+        <span class="hubplay__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">{HUB_ICONS[ic]}</svg></span>
+        <span class="hubplay__txt"><b>{t}</b><small>{s}</small></span>
+        <span class="hubplay__ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </li>''' for k, (ic, t, s) in enumerate(rows, 1))
+    return f'''<div class="phero__vis" data-reveal="scale"><div class="hubplay" data-hubplay data-step="0" aria-hidden="true">
+  <div class="hubplay__card">
+    <header class="hubplay__head">
+      <div><small class="hubplay__rent">{small}</small><b>{title}</b></div>
+      <span class="hubplay__count"><b data-hubplay-n>0</b> из {len(rows)}</span>
+    </header>
+    <div class="hubplay__bar"><i></i></div>
+    <ul class="hubplay__list">{li}
+    </ul>
+    <p class="hubplay__foot">Всё в одной системе</p>
+  </div>
+</div></div>'''
+
+def yandex_scene():
+    return hubcard('Яндекс Флит', 'Парк подключён', [
+        ('user', 'Водители и машины', 'Подтянулись из Яндекс Флит'),
+        ('wallet', 'Автосписание аренды', '9 000 ₸ с баланса Яндекса'),
+        ('doc', 'Долг по аренде', 'Списан с баланса водителя'),
+        ('shield', 'Депозит', 'Пополнен с баланса Яндекса')])
+
+def tolls_scene():
+    return hubcard('Платные дороги', 'БАКАД и KazToll', [
+        ('pin', 'БАКАД', 'Проезд 08:42 · 440 ₸'),
+        ('pin', 'KazToll', 'Проезд 17:15 · 650 ₸'),
+        ('user', 'Водитель', 'Проезды на Ерлан С.'),
+        ('wallet', 'Долг по дорогам', '1 090 ₸ на водителе')])
+
 def hub_scene():
     return '''<div class="phero__vis" data-reveal="scale"><div class="hubplay" data-hubplay data-step="0" aria-hidden="true">
   <div class="hubplay__card">
@@ -1098,7 +1141,7 @@ def hub_scene():
       </li>
       <li class="hubplay__row" style="--i:6">
         <span class="hubplay__ico"><svg viewBox="0 0 24 24"><path d="M12 21s-6-5.2-6-10.5a6 6 0 0 1 12 0C18 15.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="10.5" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span>
-        <span class="hubplay__txt"><b>Платные дороги</b><small>БАКАД, KazToll (КазАвтоЖол)</small></span>
+        <span class="hubplay__txt"><b>Платные дороги</b><small>БАКАД, KazToll</small></span>
         <span class="hubplay__ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </li>
     </ul>
@@ -1821,7 +1864,7 @@ def phero(sec, crumbs, R, extra='', img=None, logo='', vis=''):
 
 def int_logo(path, R):
     """Логотип сервиса в надзаголовке страницы интеграции."""
-    if not path.startswith('/integrations/') or path == '/integrations/': return ''
+    if path != '/yandex/' and (not path.startswith('/integrations/') or path == '/integrations/'): return ''
     row = next((r for r in NAV_INTS if r[0] == path), None)
     return f'<img src="{R}{row[4]}" alt="" width="22" height="22" loading="lazy">' if row else ''
 
@@ -1896,7 +1939,7 @@ def home():
 </section>
 '''
     # promo 3: выкуп — drawn card; promo 4: штрафы — screenshot
-    p3, p4 = pr[2], pr[3]
+    p3, p4, p5, p6 = pr[2], pr[3], pr[4], pr[5]
     out += f'''<section class="section" id="buyout">
   <div class="wrap promo">
     <div class="promo__vis" data-reveal="scale">
@@ -1927,6 +1970,18 @@ def home():
   <div class="wrap promo">
     <div data-reveal="left">{eyebrow(p4)}<h2>{inline(p4['title'])}</h2><p class="lead" style="margin-top:18px">{inline(p4['paras'][0])}</p>{checks(p4['items'])}<a class="link" href="{href("/features/fines/", R)}">{T("more_fines")} <svg><use href="#i-arrow"/></svg></a></div>
     {fines_scene(R)}
+  </div>
+</section>
+<section class="section" id="yandex">
+  <div class="wrap promo">
+    <div data-reveal="left">{eyebrow(p5)}<h2>{inline(p5['title'])}</h2><p class="lead" style="margin-top:18px">{inline(p5['paras'][0])}</p>{checks(p5['items'])}<a class="btn" href="{href("/yandex/", R)}">{p5['button'] or T("more")} <svg><use href="#i-arrow"/></svg></a></div>
+    {yandex_scene()}
+  </div>
+</section>
+<section class="section section--card" id="tolls">
+  <div class="wrap promo promo--rev">
+    {tolls_scene()}
+    <div data-reveal="right">{eyebrow(p6)}<h2>{inline(p6['title'])}</h2><p class="lead" style="margin-top:18px">{inline(p6['paras'][0])}</p>{checks(p6['items'])}</div>
   </div>
 </section>
 '''
@@ -1962,7 +2017,7 @@ def crumbs_for(p, R):
     parts = [f'<a href="{href("/", R)}">{T("home")}</a>']
     if path.startswith('/features/') and path != '/features/':
         parts.append(f'<a href="{href("/features/", R)}">{T("features")}</a>')
-    if path.startswith('/integrations/') and path != '/integrations/':
+    if (path.startswith('/integrations/') and path != '/integrations/') or path == '/yandex/':
         parts.append(f'<a href="{href("/integrations/", R)}">{T("integrations")}</a>')
     short = T('crumb_short')
     feat = next((n for pp, n, _, _ in LIST_FEATURES if pp == path), '')
@@ -1982,7 +2037,7 @@ def inner(p):
         PAGE_EB = {'/features/': T('features'), '/integrations/': T('integrations')}.get(rp, strip_md(p['title']).split(' — ')[0].split(':')[0])
     body = ''
     if hero:
-        vis = {'/features/rentals/': rent_scene, '/features/drivers/': driver_scene, '/features/check/': drv_scene, '/features/vehicles/': vehicle_scene, '/features/finance/': finance_scene, '/features/fines/': lambda: fines_scene(R), '/features/documents/': documents_scene, '/features/investors/': investors_scene, '/features/buyout/': buyout_scene, '/features/shifts/': shifts_scene, '/features/analytics/': analytics_scene, '/features/leads/': leads_scene, '/features/settings/': settings_scene, '/kaspi-pay/': kaspi_scene, '/integrations/': hub_scene, '/integrations/egov/': egov_scene, '/integrations/erap/': erap_scene, '/integrations/debtors/': debtors_scene, '/integrations/blacklist/': blacklist_scene, '/integrations/wazzup/': wazzup_scene, '/integrations/wialon/': wialon_scene, '/integrations/ai/': ai_scene, '/perehod/': perehod_scene}.get(rp)
+        vis = {'/features/rentals/': rent_scene, '/features/drivers/': driver_scene, '/features/check/': drv_scene, '/features/vehicles/': vehicle_scene, '/features/finance/': finance_scene, '/features/fines/': lambda: fines_scene(R), '/features/documents/': documents_scene, '/features/investors/': investors_scene, '/features/buyout/': buyout_scene, '/features/shifts/': shifts_scene, '/features/analytics/': analytics_scene, '/features/leads/': leads_scene, '/features/settings/': settings_scene, '/kaspi-pay/': kaspi_scene, '/integrations/': hub_scene, '/integrations/egov/': egov_scene, '/integrations/erap/': erap_scene, '/integrations/debtors/': debtors_scene, '/integrations/blacklist/': blacklist_scene, '/integrations/wazzup/': wazzup_scene, '/integrations/wialon/': wialon_scene, '/integrations/ai/': ai_scene, '/perehod/': perehod_scene, '/yandex/': yandex_scene}.get(rp)
         body += phero(hero, crumbs_for(p, R), R, img=None if vis else FEATURE_IMG.get(rp), logo=int_logo(rp, R), vis=vis() if vis else '')
         desc = strip_md(' '.join(hero['paras']))[:300]
     else:
@@ -2001,7 +2056,7 @@ def inner(p):
         body = phero(dict(title=T('feat_index'), eyebrow=T('features'), paras=first['paras']), crumbs_for(p, R), R, vis=features_art(R)) + f'<section class="section section--card feat-index"><div class="wrap">{cards(first, R, 4)}</div></section>' + ''.join(generic_section(s, R, False) for s in secs[1:])
         desc = strip_md(' '.join(first['paras']))[:300]
     other = ''
-    if rp.startswith('/integrations/') and rp != '/integrations/':
+    if (rp.startswith('/integrations/') and rp != '/integrations/') or rp == '/yandex/':
         links = ''.join(f'<a class="chip chip--logo" href="{href(pp, R)}"><img src="{R}{logo}" alt="" width="20" height="20" loading="lazy">{n}</a>'
                         for pp, n, _, logo in nav_ints() if pp != rp)
         other = f'<section class="section section--card others"><div class="wrap"><div class="sec-head"><div data-reveal><p class="eyebrow">{T("more_eb")}</p><h2>{T("other_ints")}</h2></div></div><div class="chips" data-reveal>{links}</div></div></section>'
