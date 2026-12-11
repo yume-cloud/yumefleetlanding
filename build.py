@@ -511,9 +511,10 @@ def int_acc(sec, R):
     return f'<div class="iaccs" data-reveal>{out}</div>'
 
 STEP_ICONS = ['i-cal', 'i-upload', 'i-doc', 'i-user', 'i-check', 'i-wallet']
+PAGE_RP = ''
 def steps(sec, R):
     n = len(sec['items'])
-    out = f'<div class="flow flow--{n}"><div class="flow__line"><i></i></div>'
+    out = f'<div class="flow flow--{n}{" flow--all" if PAGE_RP == "/yandex/" else ""}"><div class="flow__line"><i></i></div>'
     for k, it in enumerate(sec['items']):
         out += f'<div class="step" data-reveal style="--d:{k*.1:.1f}s"><div class="step__n"><svg><use href="#{STEP_ICONS[k % len(STEP_ICONS)]}"/></svg></div><small>{T("step")} 0{k+1}</small><h3>{inline(it["name"])}</h3><p>{inline(it.get("text", ""))}</p></div>'
     return out + '</div>'
@@ -2027,9 +2028,10 @@ def crumbs_for(p, R):
     return '<span>/</span>'.join(parts)
 
 def inner(p):
-    global PAGE_EB
+    global PAGE_EB, PAGE_RP
     R = rel(p['path'])
     rp = ru_path(p['path'])
+    PAGE_RP = rp
     secs = p['sections']
     hero = next((s for s in secs if s['type'] == 'hero'), None)
     PAGE_EB = re.sub(r'<[^>]+>', '', inline(hero['eyebrow'])).strip() if hero and hero['eyebrow'] else ''

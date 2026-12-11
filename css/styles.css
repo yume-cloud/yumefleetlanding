@@ -2010,7 +2010,7 @@ i.setplay__sw{cursor:default}
 .section{padding:56px 0}
 .story__body p:nth-child(n+2){display:none}
 .shift__row:nth-child(n+5){display:none}
-.flow .step:nth-child(n+5){display:none}
+.flow:not(.flow--all) .step:nth-child(n+5){display:none}
 .flow{margin-top:36px;gap:22px}
 .step{display:grid;grid-template-columns:44px 1fr;column-gap:14px;align-items:start}
 .step__n{width:44px;height:44px;border-radius:12px;margin:0;grid-row:1/span 3}
